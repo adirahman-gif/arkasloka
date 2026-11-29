@@ -1,0 +1,13 @@
+# Foto upload (jangan masuk GitHub), proteksinya tetap ikut
+uploads/*
+!uploads/.htaccess
+
+# Password database lokal
+config/database.php
+
+# Editor dan sistem
+.vscode/
+Thumbs.db
+
+# Backup database berisi data asli
+*backup*.sql

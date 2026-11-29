@@ -1,0 +1,15 @@
+/* ARKASLOKA - CSS tambahan di luar Tailwind */
+html, body { margin: 0; padding: 0; }
+body { overscroll-behavior: none; }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+/* Skala tipografi dari DESIGN.md (ukuran + jenis huruf + cadangan font) */
+.font-headline-xl { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif !important; font-size: 40px; line-height: 48px; font-weight: 700; }
+.font-headline-lg { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif !important; font-size: 32px; line-height: 40px; font-weight: 600; }
+.font-headline-md { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif !important; font-size: 24px; line-height: 32px; font-weight: 600; }
+.font-headline-sm { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif !important; font-size: 20px; line-height: 28px; font-weight: 600; }
+.font-body-lg { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif !important; font-size: 18px; line-height: 28px; }
+.font-body-md { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif !important; font-size: 16px; line-height: 24px; }
+.font-body-sm { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif !important; font-size: 14px; line-height: 20px; }
+.font-label-md { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif !important; font-size: 14px; line-height: 20px; font-weight: 500; }
+.font-label-sm { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif !important; font-size: 12px; line-height: 16px; font-weight: 500; }
