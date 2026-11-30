@@ -40,7 +40,7 @@ if ($nav_role === 'seller') { $nav_dashboard = BASE_URL . '/seller/dashboard.php
             <span class="font-headline-md text-primary tracking-tight">ARKASLOKA</span>
         </a>
 
-        <form method="get" action="<?= BASE_URL ?>/products.php"
+        <form method="get" action="<?= BASE_URL ?>/index.php#katalog"
               class="hidden lg:flex items-center flex-1 max-w-xl mx-space-lg">
             <div class="flex w-full bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant/30 focus-within:border-secondary transition-all">
                 <select name="kategori"
