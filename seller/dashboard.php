@@ -1,4 +1,5 @@
 <?php
+// ARKASLOKA - Dashboard Penjual (sementara sebelum restyle Stitch)
 require __DIR__ . '/../includes/auth.php';
 require_role(['seller']);
 ?>
@@ -14,9 +15,12 @@ require_role(['seller']);
 <div class="container py-5">
     <h2>Dashboard Penjual</h2>
     <p>Halo, <strong><?= htmlspecialchars($_SESSION['name']) ?></strong>.</p>
-    <a href="<?= BASE_URL ?>/seller/products.php" class="btn btn-success">Produk Saya</a>
-    <a href="<?= BASE_URL ?>/seller/orders.php" class="btn btn-primary">Pesanan Masuk</a>
-    <a href="<?= BASE_URL ?>/logout.php" class="btn btn-outline-danger">Keluar</a>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="<?= BASE_URL ?>/seller/products.php" class="btn btn-success">Produk Saya</a>
+        <a href="<?= BASE_URL ?>/seller/orders.php" class="btn btn-primary">Pesanan Masuk</a>
+        <a href="<?= BASE_URL ?>/seller/profile.php" class="btn btn-outline-success">Profil Toko</a>
+        <a href="<?= BASE_URL ?>/logout.php" class="btn btn-outline-danger">Keluar</a>
+    </div>
 </div>
 </body>
 </html>
