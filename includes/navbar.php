@@ -82,6 +82,10 @@ if ($nav_role === 'seller') { $nav_dashboard = BASE_URL . '/seller/dashboard.php
                     <span class="hidden md:inline text-label-md text-on-surface-variant">
                         <?= htmlspecialchars($_SESSION['name']) ?>
                     </span>
+                    <?php if ($nav_role === 'buyer'): ?>
+                        <a href="<?= BASE_URL ?>/buyer/orders.php"
+                           class="px-space-md py-space-sm text-label-md font-bold text-primary hover:text-secondary transition-colors">Pesanan</a>
+                    <?php endif; ?>
                     <?php if ($nav_dashboard): ?>
                         <a href="<?= $nav_dashboard ?>"
                            class="px-space-md py-space-sm text-label-md font-bold text-primary hover:text-secondary transition-colors">Dashboard</a>

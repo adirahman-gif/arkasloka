@@ -273,11 +273,16 @@ include __DIR__ . '/../includes/navbar.php';
       <p class="font-body-sm text-on-surface-variant mt-space-sm">
         Total: <?= $e(rupiah($pesanan_selesai['total_price'])) ?> (belum termasuk ongkos kirim)
       </p>
-      <a href="<?= $e(BASE_URL) ?>/index.php"
-         class="inline-flex items-center gap-space-xs mt-space-lg px-space-lg py-space-sm bg-primary text-on-primary rounded-lg font-label-md hover:bg-primary-container transition-colors">
-        Kembali ke Beranda
-      </a>
-    </div>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-space-sm mt-space-lg">
+        <a href="<?= $e(BASE_URL) ?>/buyer/order-detail.php?no=<?= urlencode($pesanan_selesai['order_number']) ?>"
+           class="inline-flex items-center gap-space-xs px-space-lg py-space-sm bg-primary text-on-primary rounded-lg font-label-md hover:bg-primary-container transition-colors">
+          Lihat Pesanan Saya
+        </a>
+        <a href="<?= $e(BASE_URL) ?>/index.php"
+           class="inline-flex items-center gap-space-xs px-space-lg py-space-sm text-primary rounded-lg font-label-md hover:bg-surface-container-high transition-colors">
+          Kembali ke Beranda
+        </a>
+      </div>
 
 <?php else: ?>
 
