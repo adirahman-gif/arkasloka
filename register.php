@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/includes/auth.php';
+require __DIR__ . '/includes/csrf.php';
 require __DIR__ . '/config/database.php';
 
 // Kalau sudah login, tidak perlu daftar lagi
@@ -11,6 +12,8 @@ $error = '';
 
 // Kode ini jalan hanya kalau form dikirim (tombol Daftar ditekan)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_check();
+
     $name     = trim($_POST['name'] ?? '');
     $email    = trim($_POST['email'] ?? '');
     $phone    = trim($_POST['phone'] ?? '');
@@ -85,26 +88,27 @@ require __DIR__ . '/includes/navbar.php';
                     <?php endif; ?>
 
                     <form method="post" action="register.php" class="flex flex-col gap-space-md">
+                        <?= csrf_field() ?>
                         <div class="flex flex-col gap-space-xs">
                             <label for="name" class="font-label-md text-on-surface">Nama Lengkap</label>
                             <input id="name" type="text" name="name" required
-                                   value="<?= htmlspecialchars($_POST['name'] ?? '') ?>"
-                                   placeholder="Masukkan nama lengkap Anda"
-                                   class="w-full bg-surface px-space-md py-3 rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-secondary/50 transition-all">
+                                value="<?= htmlspecialchars($_POST['name'] ?? '') ?>"
+                                placeholder="Masukkan nama lengkap Anda"
+                                class="w-full bg-surface px-space-md py-3 rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-secondary/50 transition-all">
                         </div>
                         <div class="flex flex-col gap-space-xs">
                             <label for="email" class="font-label-md text-on-surface">Alamat Email</label>
                             <input id="email" type="email" name="email" required
-                                   value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"
-                                   placeholder="nama@email.com"
-                                   class="w-full bg-surface px-space-md py-3 rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-secondary/50 transition-all">
+                                value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"
+                                placeholder="nama@email.com"
+                                class="w-full bg-surface px-space-md py-3 rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-secondary/50 transition-all">
                         </div>
                         <div class="flex flex-col gap-space-xs">
                             <label for="phone" class="font-label-md text-on-surface">Nomor WhatsApp</label>
                             <input id="phone" type="tel" name="phone" required
-                                   value="<?= htmlspecialchars($_POST['phone'] ?? '') ?>"
-                                   placeholder="081234567890"
-                                   class="w-full bg-surface px-space-md py-3 rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-secondary/50 transition-all">
+                                value="<?= htmlspecialchars($_POST['phone'] ?? '') ?>"
+                                placeholder="081234567890"
+                                class="w-full bg-surface px-space-md py-3 rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-secondary/50 transition-all">
                         </div>
 
                         <div class="flex flex-col gap-space-xs">
@@ -114,7 +118,7 @@ require __DIR__ . '/includes/navbar.php';
                                     <div class="flex items-center justify-between">
                                         <span class="font-headline-sm text-on-surface">Pembeli</span>
                                         <input type="radio" name="role" value="buyer" class="accent-primary"
-                                               <?= $selected_role === 'buyer' ? 'checked' : '' ?>>
+                                            <?= $selected_role === 'buyer' ? 'checked' : '' ?>>
                                     </div>
                                     <span class="font-body-sm text-on-surface-variant">Cari &amp; pesan hasil tani</span>
                                 </label>
@@ -122,7 +126,7 @@ require __DIR__ . '/includes/navbar.php';
                                     <div class="flex items-center justify-between">
                                         <span class="font-headline-sm text-on-surface">Mitra Penjual</span>
                                         <input type="radio" name="role" value="seller" class="accent-primary"
-                                               <?= $selected_role === 'seller' ? 'checked' : '' ?>>
+                                            <?= $selected_role === 'seller' ? 'checked' : '' ?>>
                                     </div>
                                     <span class="font-body-sm text-on-surface-variant">Kelola toko &amp; jual komoditas</span>
                                 </label>
@@ -132,12 +136,12 @@ require __DIR__ . '/includes/navbar.php';
                         <div class="flex flex-col gap-space-xs">
                             <label for="password" class="font-label-md text-on-surface">Kata Sandi</label>
                             <input id="password" type="password" name="password" required minlength="8"
-                                   placeholder="Minimal 8 karakter"
-                                   class="w-full bg-surface px-space-md py-3 rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-secondary/50 transition-all">
+                                placeholder="Minimal 8 karakter"
+                                class="w-full bg-surface px-space-md py-3 rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-secondary/50 transition-all">
                         </div>
 
                         <button type="submit"
-                                class="w-full mt-space-sm bg-primary text-on-primary py-3.5 rounded-lg font-label-md font-bold hover:bg-secondary transition-all shadow-sm">
+                            class="w-full mt-space-sm bg-primary text-on-primary py-3.5 rounded-lg font-label-md font-bold hover:bg-secondary transition-all shadow-sm">
                             Daftar Sekarang
                         </button>
 

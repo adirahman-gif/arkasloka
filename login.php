@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/includes/auth.php';
+require __DIR__ . '/includes/csrf.php';
 require __DIR__ . '/config/database.php';
 
 // Kalau sudah login, arahkan sesuai role
@@ -11,6 +12,8 @@ $error = '';
 $info  = isset($_GET['registered']) ? 'Pendaftaran berhasil. Silakan masuk.' : '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_check();
+
     $email    = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
 
@@ -68,22 +71,23 @@ require __DIR__ . '/includes/navbar.php';
                     <?php endif; ?>
 
                     <form method="post" action="login.php" class="flex flex-col gap-space-md">
+                        <?= csrf_field() ?>
                         <div class="flex flex-col gap-space-xs">
                             <label for="email" class="font-label-md text-on-surface">Alamat Email</label>
                             <input id="email" type="email" name="email" required autofocus
-                                   value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"
-                                   placeholder="nama@email.com"
-                                   class="w-full bg-surface px-space-md py-3 rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-secondary/50 transition-all">
+                                value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"
+                                placeholder="nama@email.com"
+                                class="w-full bg-surface px-space-md py-3 rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-secondary/50 transition-all">
                         </div>
                         <div class="flex flex-col gap-space-xs">
                             <label for="password" class="font-label-md text-on-surface">Kata Sandi</label>
                             <input id="password" type="password" name="password" required
-                                   placeholder="Masukkan kata sandi"
-                                   class="w-full bg-surface px-space-md py-3 rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-secondary/50 transition-all">
+                                placeholder="Masukkan kata sandi"
+                                class="w-full bg-surface px-space-md py-3 rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-secondary/50 transition-all">
                         </div>
 
                         <button type="submit"
-                                class="w-full mt-space-sm bg-primary text-on-primary py-3.5 rounded-lg font-label-md font-bold hover:bg-secondary transition-all shadow-sm">
+                            class="w-full mt-space-sm bg-primary text-on-primary py-3.5 rounded-lg font-label-md font-bold hover:bg-secondary transition-all shadow-sm">
                             Masuk
                         </button>
 
