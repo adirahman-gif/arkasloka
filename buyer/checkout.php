@@ -141,6 +141,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$pesanan_selesai) {
             $stmt_stok = $conn->prepare(
                 "UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?"
             );
+            // Kalau stok jadi 0, tandai produk "Stok habis" (produk nonaktif tidak disentuh)
+            $stmt_habis = $conn->prepare(
+                "UPDATE products SET availability_status = 'out_of_stock'
+                 WHERE id = ? AND stock = 0 AND availability_status = 'available'"
+            );
 
             foreach ($rows as $r) {
                 $pid      = (int) $r['product_id'];
@@ -158,9 +163,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$pesanan_selesai) {
                 if ($stmt_stok->affected_rows !== 1) {
                     throw new InvalidArgumentException('Stok "' . $nama_p . '" tidak cukup. Coba lagi.');
                 }
+
+                // Sinkronkan status produk kalau stok habis
+                $stmt_habis->bind_param('i', $pid);
+                $stmt_habis->execute();
             }
             $stmt_item->close();
             $stmt_stok->close();
+            $stmt_habis->close();
 
             // f) Catat riwayat status awal
             $stmt = $conn->prepare(
@@ -273,7 +283,7 @@ include __DIR__ . '/../includes/navbar.php';
       <p class="font-body-sm text-on-surface-variant mt-space-sm">
         Total: <?= $e(rupiah($pesanan_selesai['total_price'])) ?> (belum termasuk ongkos kirim)
       </p>
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-space-sm mt-space-lg">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-space-sm mt-space-lg">
         <a href="<?= $e(BASE_URL) ?>/buyer/order-detail.php?no=<?= urlencode($pesanan_selesai['order_number']) ?>"
            class="inline-flex items-center gap-space-xs px-space-lg py-space-sm bg-primary text-on-primary rounded-lg font-label-md hover:bg-primary-container transition-colors">
           Lihat Pesanan Saya
@@ -283,6 +293,7 @@ include __DIR__ . '/../includes/navbar.php';
           Kembali ke Beranda
         </a>
       </div>
+    </div>
 
 <?php else: ?>
 

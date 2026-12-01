@@ -1,7 +1,7 @@
 <?php
 // seller/order-detail.php - Detail pesanan masuk + ubah status (seller)
 // Query selalu disaring dengan seller_id. Ubah status dalam DATABASE TRANSACTION.
-// Batal = stok dikembalikan.
+// Batal = stok dikembalikan, produk "Stok habis" kembali "Aktif" kalau stok > 0.
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/auth.php';
@@ -104,13 +104,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $no !== '') {
                 $stmt->close();
 
                 $stmt = $conn->prepare("UPDATE products SET stock = stock + ? WHERE id = ?");
+                // Produk yang tadinya "Stok habis" kembali "Aktif" kalau stok sudah > 0 (nonaktif tidak disentuh)
+                $stmt_aktif = $conn->prepare(
+                    "UPDATE products SET availability_status = 'available'
+                     WHERE id = ? AND stock > 0 AND availability_status = 'out_of_stock'"
+                );
                 foreach ($baris as $b) {
                     $q = (int) $b['quantity'];
                     $p = (int) $b['product_id'];
                     $stmt->bind_param('ii', $q, $p);
                     $stmt->execute();
+
+                    // Sinkronkan status produk setelah stok balik
+                    $stmt_aktif->bind_param('i', $p);
+                    $stmt_aktif->execute();
                 }
                 $stmt->close();
+                $stmt_aktif->close();
             }
 
             // Catat riwayat
