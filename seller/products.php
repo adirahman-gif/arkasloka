@@ -15,6 +15,13 @@ $stmt = $conn->prepare(
 $stmt->bind_param('i', $_SESSION['user_id']);
 $stmt->execute();
 $products = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+
+// Label status dalam bahasa Indonesia
+$label_status = [
+    'available'    => ['Aktif', 'success'],
+    'out_of_stock' => ['Stok habis', 'warning'],
+    'inactive'     => ['Nonaktif', 'secondary'],
+];
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -37,6 +44,9 @@ $products = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
     <?php if (isset($_GET['added'])): ?>
         <div class="alert alert-success">Produk berhasil ditambahkan.</div>
     <?php endif; ?>
+    <?php if (isset($_GET['updated'])): ?>
+        <div class="alert alert-success">Produk berhasil diperbarui.</div>
+    <?php endif; ?>
 
     <?php if (empty($products)): ?>
         <div class="alert alert-info">Belum ada produk. Klik "Tambah Produk" untuk mulai berjualan.</div>
@@ -51,10 +61,12 @@ $products = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
                         <th>Harga</th>
                         <th>Stok</th>
                         <th>Status</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                 <?php foreach ($products as $p): ?>
+                    <?php $st = $label_status[$p['availability_status']] ?? [$p['availability_status'], 'secondary']; ?>
                     <tr>
                         <td>
                             <img src="<?= BASE_URL ?>/uploads/<?= htmlspecialchars($p['image']) ?>"
@@ -64,7 +76,10 @@ $products = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
                         <td><?= htmlspecialchars($p['category_name']) ?></td>
                         <td><?= rupiah($p['price']) ?> / <?= htmlspecialchars($p['unit']) ?></td>
                         <td><?= (int) $p['stock'] ?></td>
-                        <td><?= htmlspecialchars($p['availability_status']) ?></td>
+                        <td><span class="badge text-bg-<?= htmlspecialchars($st[1]) ?>"><?= htmlspecialchars($st[0]) ?></span></td>
+                        <td>
+                            <a href="product-edit.php?id=<?= (int) $p['id'] ?>" class="btn btn-sm btn-outline-primary">Edit</a>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
